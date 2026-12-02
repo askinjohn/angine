@@ -1,5 +1,11 @@
 # Release notes
 
+## 0.4.1 — Monitoring visibility and history
+
+- Add a separate Monitoring page with Active and History views and project filtering.
+- Remove completed monitoring checks from active summaries while preserving report history.
+- Add a saved dashboard visibility preference, with Hide monitoring and a restore control on the Monitoring page.
+
 ## 0.4.0 — Fieldnotes and daily insights
 
 - Redesign the local dashboard with Fieldnotes navigation, project cards, expandable missions, focused attention items, and recent task reports.

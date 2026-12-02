@@ -10,7 +10,7 @@ Working with Claude Code, Codex, or Antigravity across several projects? Angine 
 
 **Local storage · Open source · Claude Code, Codex, and Antigravity setup · Shared missions across agents**
 
-**v0.4.0 is an early local release.** Angine relies on reports from connected agents; it does not independently observe their tool calls, file changes, or transcripts.
+**v0.4.1 is an early local release.** Angine relies on reports from connected agents; it does not independently observe their tool calls, file changes, or transcripts.
 
 ## Quick start
 
@@ -70,7 +70,7 @@ Angine collects short metadata: titles, statuses, progress, notes, timestamps, a
 - **Filters:** search, agent, profile, project, mission, status, and stale activity; saved separately for each view in your browser.
 - **Connection health:** automatic MCP reporter heartbeats, accepted/rejected report counts, a connection check tool, and explicit server update notices.
 - **Needs attention:** a compact summary of blocked, failed, stale, and tracked disconnected work; detailed diagnostics stay expandable.
-- **Monitoring checkpoints:** separate highlighted latest checks at the top of the dashboard, linked to their project or mission and labeled with environment when reported.
+- **Monitoring checkpoints:** a dedicated Monitoring page with Active and History views and a project filter. Completed checks leave the active list automatically. Use Hide monitoring on the dashboard to hide those panels across dashboard and detail pages; restore them using Show monitoring on dashboard in Monitoring. This visibility preference is saved in your browser. Reporting and history are preserved.
 - **Agents and sessions:** editable profiles, reporter sessions, supplied native session IDs, and parent/child links when IDs are reported.
 - **Related work:** agents can share a project and mission, and link related tasks within that mission.
 - **Blockers:** reason, next action, and optional owner.

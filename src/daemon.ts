@@ -14,7 +14,7 @@ import { loadNotificationPreferences, saveNotificationPreferences, sendSystemNot
 import type { ReportWorkUpdateInput, SyncProjectInput, UpdateTasksInput } from './types.js';
 
 const uiDir = path.resolve(fileURLToPath(new URL('../../ui/dist/', import.meta.url)));
-const mime: Record<string, string> = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.svg': 'image/svg+xml' };
+const mime: Record<string, string> = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.svg': 'image/svg+xml', '.woff2': 'font/woff2' };
 const securityHeaders = {
   'Content-Security-Policy': "default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; frame-ancestors 'none'",
   'X-Content-Type-Options': 'nosniff',
@@ -72,6 +72,20 @@ export async function startDaemon(): Promise<void> {
     if (req.method !== 'GET') return json(res, { error: 'Method not allowed' }, 405);
     if (url.pathname === '/api/health') return json(res, reporters.view());
     if (url.pathname === '/api/state') return json(res, store.view());
+    if (url.pathname === '/api/insights') {
+      const days = Number(url.searchParams.get('days') || 14);
+      const offset = Number(url.searchParams.get('offset') || 0);
+      if (![7, 14, 30, 90].includes(days) || !Number.isInteger(offset) || Math.abs(offset) > 840)
+        return json(res, { error: 'Invalid insight range or timezone offset' }, 400);
+      const projects = url.searchParams.has('projects') ? url.searchParams.get('projects')!.split(',').filter(Boolean) : undefined;
+      const agent = url.searchParams.get('agent') || undefined;
+      const profile = url.searchParams.get('profile') || undefined;
+      const timezone = url.searchParams.get('timezone') || undefined;
+      try { if (timezone) new Intl.DateTimeFormat('en', { timeZone: timezone }); }
+      catch { return json(res, { error: 'Invalid timezone' }, 400); }
+      try { return json(res, store.insights({ days, offset, projects, agent, profile, timezone })); }
+      catch { return json(res, { error: 'Activity history could not be read' }, 500); }
+    }
     if (url.pathname.startsWith('/api/missions/') && url.pathname.endsWith('/events')) {
       const missionId = url.pathname.split('/')[3];
       if(!store.state.missions[missionId]) return json(res,{error:'Mission not found'},404);

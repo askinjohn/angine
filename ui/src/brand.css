@@ -1,0 +1,119 @@
+:root {
+  --angine-ink: #1b2925;
+  --angine-evergreen: #244f46;
+  --angine-evergreen-deep: #193f37;
+  --angine-paper: #f5f7f3;
+  --angine-rule: #dce4df;
+  --angine-muted: #63716b;
+  --angine-signal: #e2a84d;
+}
+
+body {
+  color: var(--angine-ink);
+  background: var(--angine-paper);
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+::selection {
+  color: var(--angine-ink);
+  background: #dce9e3;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline-color: #397463;
+}
+
+.topbar {
+  background: #fbfcf9;
+  border-bottom-color: var(--angine-rule);
+}
+
+.brand {
+  gap: 9px;
+  color: var(--angine-ink);
+  font-size: 18px;
+  font-weight: 720;
+  letter-spacing: -0.65px;
+}
+
+.brand-mark {
+  display: block;
+  width: 30px;
+  height: 30px;
+  flex: 0 0 30px;
+  position: static;
+  border-radius: 0;
+  background: none;
+  object-fit: contain;
+}
+
+.brand-mark::after {
+  content: none;
+}
+
+.topbar nav a {
+  color: var(--angine-muted);
+}
+
+.topbar nav a:hover,
+.topbar nav a.active {
+  color: var(--angine-evergreen-deep);
+}
+
+.topbar nav a.active {
+  border-bottom-color: var(--angine-evergreen);
+}
+
+.live-dot {
+  background: #458264;
+}
+
+.overline {
+  color: var(--angine-evergreen);
+}
+
+.primary-button {
+  background: var(--angine-evergreen);
+  border-color: var(--angine-evergreen);
+}
+
+.primary-button:hover:not(:disabled) {
+  background: var(--angine-evergreen-deep);
+  border-color: var(--angine-evergreen-deep);
+}
+
+.notification-options input[type="checkbox"] {
+  accent-color: var(--angine-evergreen);
+}
+
+.track > span,
+.home-progress-track span {
+  background: var(--angine-evergreen);
+}
+
+.badge.active {
+  color: var(--angine-evergreen-deep);
+  background: #e7f0eb;
+}
+
+.home-segmented button.selected {
+  color: var(--angine-evergreen-deep);
+}
+
+.home-activity-mark.in_progress {
+  background: var(--angine-evergreen);
+  box-shadow: 0 0 0 3px #e8f0eb;
+}
+
+.home-running-count {
+  color: var(--angine-evergreen);
+}
+
+@media (forced-colors: active) {
+  .topbar nav a.active {
+    border-bottom-color: Highlight;
+  }
+}

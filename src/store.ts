@@ -1,4 +1,5 @@
 import fs from 'node:fs';
+import { workInsights } from './insights.js';
 import { groupRepositoryProjects, projectIdForRepository } from './repositories.js';
 import path from 'node:path';
 import { eventsDir, snapshotPath } from './paths.js';
@@ -61,6 +62,7 @@ function onlyColorChanged(previous: Project | Mission, current: Project | Missio
 }
 
 export class Store {
+  private insightHistory: { seq: number; events: Event[] } | undefined;
   state: State = emptyState();
   listeners = new Set<(events: Event[], state: State) => void>();
   sinceSnapshot = 0;
@@ -358,6 +360,20 @@ export class Store {
     return next;
   }
   view(): State { return clone(this.state); }
+  insights(options: Parameters<typeof workInsights>[2]) {
+    if (this.insightHistory?.seq !== this.state.seq) {
+      const events: Event[] = [];
+      for (const file of fs.readdirSync(eventsDir()).filter(name => /^\d{4}-\d{2}\.ndjson$/.test(name)).sort()) {
+        for (const line of fs.readFileSync(path.join(eventsDir(), file), 'utf8').split('\n')) {
+          if (!line) continue;
+          const event = JSON.parse(line) as Event;
+          if (event.type.startsWith('task.')) events.push(event);
+        }
+      }
+      this.insightHistory = { seq: this.state.seq, events };
+    }
+    return workInsights(this.state, this.insightHistory.events, options);
+  }
   missionEvents(missionId:string): Event[] {
     const mission = this.state.missions[missionId];
     if(!mission) return [];

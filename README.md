@@ -10,7 +10,7 @@ Working with Claude Code, Codex, or Antigravity across several projects? Angine 
 
 **Local storage · Open source · Claude Code, Codex, and Antigravity setup · Shared missions across agents**
 
-**v0.3.0 is an early local release.** Angine relies on reports from connected agents; it does not independently observe their tool calls, file changes, or transcripts.
+**v0.4.0 is an early local release.** Angine relies on reports from connected agents; it does not independently observe their tool calls, file changes, or transcripts.
 
 ## Quick start
 
@@ -29,8 +29,9 @@ Installing the package alone does not start Angine or configure an agent. After 
 
 | View | What it answers |
 | --- | --- |
-| Projects and missions | Which goals are running across my repositories? |
-| Graph | How do projects, missions, and tasks connect on a live canvas? |
+| Overview and missions | Which goals are running across my repositories? |
+| Work map | How do projects, missions, and tasks connect on a live canvas? |
+| Insights | How many tasks were reported started, completed, blocked, or failed each day? |
 | Tasks and board | What is complete, in progress, or blocked? |
 | Needs attention | Which work has failed or stopped reporting recently? |
 | Agents and sessions | Which reporter is connected, and which work belongs to it? |
@@ -59,11 +60,13 @@ Angine collects short metadata: titles, statuses, progress, notes, timestamps, a
 
 ## Included in the MVP
 
-- **Projects:** one container per local workspace, showing mission counts, running work, agents, and attention needed.
+- **Overview:** Fieldnotes project cards, expandable missions, attention items, and a compact daily activity chart. Project colors carry through the hierarchy.
+- **Insights:** 7, 14, 30, and 90-day task transition charts with project and agent filters, daily data tables, and completion totals by reporting agent. Calendar dates follow your local timezone, including daylight-saving changes. Reopened tasks can produce another completion; these are reported transitions, not unique tasks, effort measurements, or independently verified successes. Archived work is excluded.
+- **Visual identity:** custom hierarchy icons, project glyphs, locally bundled DM Sans and Manrope fonts, and brief animations that respect reduced-motion settings.
 - **Missions:** project colors carry through to missions and tasks, with optional mission overrides in each detail page’s color control; goals within a project, grouped by status, with task completion percentages and separately scrolling sections.
 - **Tasks:** status groups, reported progress, project and mission filters, and dedicated detail pages.
 - **Board:** status columns with independent vertical scrolling.
-- **Graph:** a top-down React Flow canvas with Project → Mission → Task connections, readable default zoom, drag-to-arrange nodes, pan/zoom, minimap, filters, and links to details. Reports add nodes automatically. The opening overview shows all project cards; expand a project to show missions, then expand a mission to show tasks. All projects returns to the overview. Searching and filtering reveal matching branches. Node positions are saved in this browser; Auto arrange resets the layout. Connections reflect reported hierarchy and are not edited by dragging nodes.
+- **Work map:** a top-down React Flow canvas with Project → Mission → Task connections, readable default zoom, drag-to-arrange nodes, pan/zoom, minimap, filters, and links to details. Reports add nodes automatically. The opening overview shows all project cards; expand a project to show missions, then expand a mission to show tasks. All projects returns to the overview. Searching and filtering reveal matching branches. Node positions are saved in this browser; Auto arrange resets the layout. Connections reflect reported hierarchy and are not edited by dragging nodes.
 - **Filters:** search, agent, profile, project, mission, status, and stale activity; saved separately for each view in your browser.
 - **Connection health:** automatic MCP reporter heartbeats, accepted/rejected report counts, a connection check tool, and explicit server update notices.
 - **Needs attention:** a compact summary of blocked, failed, stale, and tracked disconnected work; detailed diagnostics stay expandable.

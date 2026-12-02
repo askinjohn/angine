@@ -29,6 +29,11 @@ try {
   assert.equal(manifest.name,'angine');assert.equal(manifest.license,'MIT');
   assert.equal(manifest.repository.url,'git+https://github.com/askinjohn/angine.git');
   assert.equal(fs.existsSync(path.join(installed,'ui','dist','favicon.svg')),true);
+  for(const font of ['dm-sans','manrope']) {
+    assert.ok(fs.statSync(path.join(installed,'ui','dist','fonts',font+'-latin-variable.woff2')).size>1000);
+    assert.ok(fs.existsSync(path.join(installed,'ui','dist','fonts',font+'-LICENSE.txt')));
+  }
+  assert.equal(fs.existsSync(path.join(installed,'ui','dist','studio.html')),false);
   assert.equal(execFileSync(path.join(prefix,'bin','angine'),['--version'],{encoding:'utf8'}).trim(),`Angine ${manifest.version}`);
   assert.deepEqual(Object.keys(manifest.bin),['angine']);
   fs.mkdirSync(fakeBin,{recursive:true});
@@ -103,6 +108,14 @@ else process.exitCode=1;
   const codexSession=state.sessions[state.tasks[second.taskIds.codex].updatedBySessionId];
   assert.equal(state.profiles[codexSession.profileId].key,'release-codex');
   const health=await fetchJson(`${base()}/api/health`);
+  const insights=await fetchJson(`${base()}/api/insights?days=7&offset=0&timezone=UTC`);
+  assert.equal(insights.days.length,7);
+  assert.equal(insights.totals.started,2);
+  assert.equal(insights.totals.completed,2);
+  const codexInsights=await fetchJson(`${base()}/api/insights?days=7&offset=0&agent=codex`);
+  assert.equal(codexInsights.totals.completed,1);
+  const emptyInsights=await fetchJson(`${base()}/api/insights?days=7&offset=0&projects=`);
+  assert.equal(emptyInsights.totals.completed,0);
   assert.equal(health.reporters.filter(r=>r.successfulReports>=2).length,2);
   await edit('archive',{projectId:first.missionId,archived:true});
   assert.ok((await fetchJson(`${base()}/api/state`)).missions[first.missionId].archivedAt);
@@ -120,7 +133,7 @@ else process.exitCode=1;
   assert.doesNotMatch(fs.readFileSync(antigravityRules,'utf8'),/<!-- angine:start -->/);
   assert.match(fs.readFileSync(antigravityRules,'utf8'),/Existing Antigravity guidance/);
   assert.ok(fs.existsSync(path.join(data,'state','snapshot.json')));
-  console.log('Fresh archive install passed: Angine CLI, isolated setup, Claude/Codex MCP reporting, Antigravity setup/uninstall, monitoring checkpoints, profiles, archive/restore, and restart. Agent CLIs were simulated.');
+  console.log('Fresh archive install passed: CLI, setup, MCP reporting, monitoring, Insights and filters, bundled fonts/licenses, profiles, archive/restore, and restart. Agent CLIs were simulated.');
 } finally {
   for(const client of clients) try {await client.close();}catch {}
   const runtimeFile=path.join(data,'runtime','daemon.json');

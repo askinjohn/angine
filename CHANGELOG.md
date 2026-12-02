@@ -1,5 +1,14 @@
 # Release notes
 
+## 0.4.0 — Fieldnotes and daily insights
+
+- Redesign the local dashboard with Fieldnotes navigation, project cards, expandable missions, focused attention items, and recent task reports.
+- Add daily task transition charts for 7, 14, 30, and 90 days, including project, agent, and overview profile filtering, accessible daily tables, and completion counts by reporting agent.
+- Count recorded transitions rather than repeated reports; support reopened tasks, merged worktrees, archived work, and the viewer's historical timezone offsets.
+- Add custom hierarchy icons and project glyphs, locally hosted open-license fonts, and brief animations with reduced-motion support.
+- Keep sample design comparison pages in the repository's design folder and out of the npm archive.
+
+
 ## 0.3.0 — Native desktop notifications
 
 - Add optional native macOS and Linux notifications for agent-reported task completion, blockers, and failures, with per-agent filters in Preferences.

@@ -2,6 +2,7 @@ import { useEffect, useState } from 'preact/hooks';
 import type { State } from '../../src/types';
 import type { WorkInsights } from '../../src/insights';
 import { WorkIcon } from './icons';
+import { YourWork } from './accomplishments';
 
 export function ActivityChart({ seq, projectIds, agent = 'all', profile = 'all', compact = false }: { seq: number; projectIds: string[]; agent?: string; profile?: string; compact?: boolean }) {
   const [range, setRange] = useState(14);
@@ -50,10 +51,11 @@ export function ActivityChart({ seq, projectIds, agent = 'all', profile = 'all',
 }
 
 export function InsightsView({ state }: { state: State }) {
+  const [view, setView] = useState<'work' | 'activity'>('work');
   const [project, setProject] = useState('all');
   const [agent, setAgent] = useState('all');
-  const projects = Object.values(state.projects).filter(item => !item.archivedAt);
+  const projects = Object.values(state.projects).filter(item => view === 'work' || !item.archivedAt);
   const agents = [...new Set(Object.values(state.tasks).map(task => task.updatedBy))].sort();
   const ids = projects.filter(item => project === 'all' || item.id === project).map(item => item.id);
-  return <div class="field-insights"><div class="field-page-heading"><div><span class="field-eyebrow">Workspace / Insights</span><h1>Work, day by day.</h1></div><div class="field-insight-filters"><label><span>Project</span><select value={project} onChange={event => setProject(event.currentTarget.value)}><option value="all">All projects</option>{projects.map(item => <option key={item.id} value={item.id}>{item.name}</option>)}</select></label><label><span>Agent</span><select value={agent} onChange={event => setAgent(event.currentTarget.value)}><option value="all">All agents</option>{agents.map(name => <option key={name}>{name}</option>)}</select></label></div></div><ActivityChart seq={state.seq} projectIds={ids} agent={agent} /><p class="field-footnote">Based on recorded task history. Archived work is excluded. Counts describe reports, not independently verified outcomes or hours worked.</p></div>;
+  return <div class="field-insights"><div class="field-page-heading"><div><span class="field-eyebrow">Workspace / Insights</span><h1>{view === 'work' ? 'Your work.' : 'Work, day by day.'}</h1></div><div class="field-insight-filters"><label><span>Project</span><select value={project} onChange={event => setProject(event.currentTarget.value)}><option value="all">All projects</option>{projects.map(item => <option key={item.id} value={item.id}>{item.name}</option>)}</select></label><label><span>Agent</span><select value={agent} onChange={event => setAgent(event.currentTarget.value)}><option value="all">All agents</option>{agents.map(name => <option key={name}>{name}</option>)}</select></label></div></div><div class="field-segmented insights-view-switch" role="group" aria-label="Insights view"><button type="button" aria-pressed={view==='work'} onClick={()=>setView('work')}>Your work</button><button type="button" aria-pressed={view==='activity'} onClick={()=>setView('activity')}>Daily activity</button></div>{view==='work' ? <YourWork state={state} project={project} agent={agent} /> : <><ActivityChart seq={state.seq} projectIds={ids} agent={agent} /><p class="field-footnote">Based on recorded task history. Archived work is excluded. Counts describe reports, not independently verified outcomes or hours worked.</p></>}</div>;
 }

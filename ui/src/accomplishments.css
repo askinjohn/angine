@@ -1,0 +1,54 @@
+.insights-view-switch{margin-bottom:26px;display:inline-flex}
+.your-work-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:22px;flex-wrap:wrap;margin-bottom:22px}
+.your-work-heading h2{font-size:1.15rem;letter-spacing:-.45px;font-weight:600;margin:0}
+.your-work-heading p{font-size:.72rem;color:var(--field-muted);margin:7px 0 0}
+.your-work-controls{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.your-work-controls>label{display:flex;align-items:center;gap:8px;color:var(--field-muted);font-size:.68rem;min-height:44px}
+.your-work-controls select{padding:8px 12px;border:1px solid var(--field-rule);background:var(--field-surface);border-radius:6px;color:var(--field-ink);font:inherit}
+.your-work-archives{cursor:pointer}
+.your-work-archives input{accent-color:var(--field-green);width:1.1em;height:1.1em;margin:0;cursor:pointer}
+.accomplishment-totals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:var(--field-surface);border:1px solid var(--field-rule);border-radius:10px;margin-bottom:26px}
+.accomplishment-totals>div{display:grid;grid-template-columns:36px minmax(0,1fr);gap:2px 14px;padding:24px}
+.accomplishment-totals>div+div{border-left:1px solid var(--field-rule)}
+.accomplishment-total-icon{grid-row:1/3;display:grid;place-items:center;align-self:center;width:36px;height:42px;border-radius:8px;background:#eaf0df;color:#61794a}
+.accomplishment-total-icon .work-icon{width:22px;height:22px}
+.accomplishment-totals strong{font-family:var(--field-heading);font-size:2rem;font-weight:550;letter-spacing:-1px;line-height:1.3;font-variant-numeric:tabular-nums}
+.accomplishment-totals>div>span:last-child{font-size:.65rem;color:var(--field-muted)}
+.accomplishment-scroll{max-height:75dvh;overflow-y:auto;overscroll-behavior-y:contain;scrollbar-width:thin;scrollbar-gutter:stable;padding:1px 5px 4px 1px}
+.accomplishment-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:start}
+.accomplishment-card{min-width:0;border:1px solid var(--field-rule);background:var(--field-surface);border-radius:12px}
+.accomplishment-card-top{display:flex;align-items:center;gap:13px;padding:22px 22px 0}
+.accomplishment-glyph{color:var(--journey-color);background:#efeee7;background:color-mix(in srgb,var(--journey-color) 12%,var(--field-surface));width:42px;height:42px;display:grid;place-items:center;border-radius:11px;flex:0 0 42px}
+.accomplishment-card-top>div{min-width:0}
+.accomplishment-card h3{margin:0;font-size:1rem;font-weight:600;letter-spacing:-.4px}
+.accomplishment-card h3 a{display:flex;gap:9px;align-items:center;overflow-wrap:anywhere}
+.accomplishment-card h3 .work-icon{width:13px;height:13px;color:var(--field-muted)}
+.accomplishment-card-top>div>span{display:block;margin-top:4px;font-size:.6rem;color:var(--field-muted)}
+.accomplishment-card-counts{display:flex;gap:18px;padding:20px 22px 19px;flex-wrap:wrap;color:var(--field-muted);font-size:.65rem}
+.accomplishment-card-counts strong{font-weight:600;color:var(--field-ink);margin-right:3px}
+.accomplishment-missions{border-top:1px solid var(--field-rule);padding:0 22px;max-height:420px;overflow-y:auto;overscroll-behavior-y:contain;scrollbar-width:thin}
+.accomplishment-mission+.accomplishment-mission{border-top:1px solid var(--field-rule)}
+.accomplishment-mission summary{display:flex;gap:8px;align-items:center;padding:16px 0;list-style:none;cursor:pointer;min-height:44px}
+.accomplishment-mission summary::-webkit-details-marker{display:none}
+.accomplishment-chevron{font-size:1rem;line-height:1;color:var(--field-muted);flex:0 0 9px;transform-origin:center}
+.accomplishment-mission[open]>summary .accomplishment-chevron{transform:rotate(90deg)}
+.accomplishment-mission summary>.work-icon{width:16px;height:16px;color:var(--journey-color)}
+.accomplishment-mission summary>span:last-child{min-width:0}
+.accomplishment-mission summary strong{font-size:.73rem;font-weight:550;display:block;overflow-wrap:anywhere}
+.accomplishment-mission summary small{display:block;color:var(--field-muted);font-size:.59rem;margin-top:4px}
+.accomplishment-tasks{border-left:1px solid var(--field-rule);margin:0 0 18px 25px;padding-left:15px}
+.accomplishment-agents{display:flex;gap:6px;align-items:center;flex-wrap:wrap;font-size:.58rem;color:var(--field-muted);margin-bottom:10px}
+.accomplishment-agents>span:not(:first-child){padding:3px 6px;background:#eef1e7;border-radius:4px;color:#596b48}
+.accomplishment-tasks ul{list-style:none;margin:0;padding:0}
+.accomplishment-tasks li{display:flex;gap:8px;padding:10px 0;align-items:flex-start}
+.accomplishment-tasks li>.work-icon{width:14px;height:14px;margin-top:3px;color:var(--journey-color)}
+.accomplishment-tasks li>a{min-width:0}
+.accomplishment-tasks li strong{font-size:.69rem;font-weight:450;display:block;overflow-wrap:anywhere}
+.accomplishment-tasks li span{font-size:.58rem;color:var(--field-muted);display:block;margin-top:3px}
+.accomplishment-tasks>p{font-size:.65rem;color:var(--field-muted);margin:12px 0}
+.accomplishment-mission-link{display:flex;align-items:center;gap:8px;margin-top:12px;font-size:.62rem;color:var(--field-green)}
+.accomplishment-mission-link .work-icon{width:12px;height:12px}
+@media(prefers-reduced-motion:no-preference){.accomplishment-chevron{transition:transform .18s ease}.accomplishment-mission[open] .accomplishment-tasks{animation:field-mission-reveal .2s ease-out}}
+@media(max-width:1000px){.accomplishment-totals>div{padding:18px;grid-template-columns:1fr;gap:7px}.accomplishment-total-icon{grid-row:auto;width:30px;height:30px}.accomplishment-total-icon .work-icon{width:18px;height:18px}.accomplishment-card-top{padding:18px 18px 0}.accomplishment-missions{padding-inline:18px}.accomplishment-card-counts{padding-inline:18px}}
+@media(max-width:700px){.accomplishment-grid{grid-template-columns:1fr}.accomplishment-totals>div{padding:14px}.accomplishment-totals strong{font-size:1.7rem}.accomplishment-totals>div>span:last-child{font-size:.6rem}.your-work-controls{gap:8px 16px}.your-work-heading h2{font-size:1rem}.accomplishment-scroll{max-height:75dvh}}
+@media(forced-colors:active){.accomplishment-total-icon{border:1px solid CanvasText}}

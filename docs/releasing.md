@@ -1,6 +1,6 @@
 # Publishing Angine
 
-Prepared version: `angine@0.4.0`.
+Prepared version: `angine@0.4.1`.
 
 ## Prepare
 
@@ -13,7 +13,7 @@ npm test
 npx tsc --noEmit -p ui/tsconfig.json
 npm pack --dry-run
 npm pack
-npm run test:release -- ./angine-0.4.0.tgz
+npm run test:release -- ./angine-0.4.1.tgz
 ```
 
 `prepack` builds the server and UI. The archive should contain compiled code, UI assets, README, release notes, and protocol documentation. It should not contain local Angine history, agent configuration, credentials, or dependencies copied from node_modules.
@@ -25,15 +25,15 @@ The release smoke check installs the archive into temporary storage, tests the r
 Open a release pull request against `main` and confirm its CI passes before publishing:
 
 ```bash
-gh pr view 4
-gh pr checks 4 --watch
+gh pr view
+gh pr checks --watch
 ```
 
 Use `gh run watch RUN_ID --exit-status` for the run belonging to the pushed commit. CI runs the unit tests, type check, build, and isolated package smoke check.
 
 ## Publish
 
-Merge PR #4 only after review and green CI. Check out the merged `main` commit, run `npm ci`, and regenerate and verify the archive from that commit before publishing. The locally prepared archive is for pre-merge validation.
+Merge the release PR only after review and green CI. Check out the merged `main` commit, run `npm ci`, and regenerate and verify the archive from that commit before publishing. The locally prepared archive is for pre-merge validation.
 
 From a terminal with npm registry access:
 
@@ -41,14 +41,14 @@ From a terminal with npm registry access:
 npm login
 npm whoami
 npm view angine versions
-npm publish ./angine-0.4.0.tgz --access public --tag latest
-npm view angine@0.4.0 version
+npm publish ./angine-0.4.1.tgz --access public --tag latest
+npm view angine@0.4.1 version
 ```
 
 After npm publication is verified, create the matching GitHub release:
 
 ```bash
-gh release create v0.4.0 ./angine-0.4.0.tgz --target main --title "Angine v0.4.0" --notes-file docs/releases/v0.4.0.md
+gh release create v0.4.1 ./angine-0.4.1.tgz --target main --title "Angine v0.4.1" --notes-file docs/releases/v0.4.1.md
 ```
 
 A not-found response from `npm view` can mean the package has not been published yet. If the name belongs to someone else, choose an available name or a scope you own, update the README/install instructions, and regenerate the archive. Do not overwrite or guess an unrelated package's ownership.

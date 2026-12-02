@@ -6,7 +6,7 @@ import { isStale, type NotificationRules } from '../../src/workflow';
 
 export type Filters = { agent: string; status: string; project: string; mission: string; profile: string; query: string; staleOnly: boolean };
 export type DesktopNotifications = NotificationRules & { enabled: boolean; completed: boolean; attention: boolean; agent: string };
-export type Preferences = { staleMinutes: number; notifications: DesktopNotifications };
+export type Preferences = { staleMinutes: number; showMonitoring: boolean; notifications: DesktopNotifications };
 export type Mutate = (operation: string, input: unknown) => Promise<boolean>;
 const defaults: Filters = { agent: 'all', status: 'all', project: 'all', mission: 'all', profile: 'all', query: '', staleOnly: false };
 export const agentLabel = (name?: string) => ({ codex: 'Codex', claude: 'Claude', antigravity: 'Antigravity', grok: 'Grok', external: 'External' }[(name || 'external').trim()] || name || 'External');
@@ -22,13 +22,13 @@ export function useSavedFilters(section: string) {
 }
 export function usePreferences() {
   const [preferences, setPreferences] = useState<Preferences>(() => {
-    const value = readLocal<{ staleMinutes?: number }>('angine-preferences-v1', { staleMinutes: 60 });
+    const value = readLocal<{ staleMinutes?: number; showMonitoring?: boolean }>('angine-preferences-v1', { staleMinutes: 60 });
     const staleMinutes = value.staleMinutes ?? 60;
-    return { staleMinutes: [0,15,60,240,1440].includes(staleMinutes) ? staleMinutes : 60, notifications: { enabled: false, completed: true, attention: true, agent: 'all' } };
+    return { staleMinutes: [0,15,60,240,1440].includes(staleMinutes) ? staleMinutes : 60, showMonitoring: value.showMonitoring !== false, notifications: { enabled: false, completed: true, attention: true, agent: 'all' } };
   });
   const [notificationError, setNotificationError] = useState('');
   const [notificationSupported, setNotificationSupported] = useState(true);
-  useEffect(() => writeLocal('angine-preferences-v1', { staleMinutes: preferences.staleMinutes }), [preferences.staleMinutes]);
+  useEffect(() => writeLocal('angine-preferences-v1', { staleMinutes: preferences.staleMinutes, showMonitoring: preferences.showMonitoring }), [preferences.staleMinutes, preferences.showMonitoring]);
   useEffect(() => {
     let active = true;
     (async () => {

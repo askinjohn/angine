@@ -1,6 +1,6 @@
 # Release notes
 
-## Unreleased
+## 0.5.0 — Your work
 
 - Add Your work within Insights: project accomplishment cards with expandable mission and task journeys, reporting agents, and unique completion totals.
 - Add completion-date and archived-work filters; keep undated legacy completions in All time and exclude reopened tasks from completion totals.

@@ -1,5 +1,10 @@
 # Release notes
 
+## Unreleased
+
+- Add Your work within Insights: project accomplishment cards with expandable mission and task journeys, reporting agents, and unique completion totals.
+- Add completion-date and archived-work filters; keep undated legacy completions in All time and exclude reopened tasks from completion totals.
+
 ## 0.4.1 — Monitoring visibility and history
 
 - Add a separate Monitoring page with Active and History views and project filtering.
